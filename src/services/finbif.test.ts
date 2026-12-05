@@ -75,8 +75,8 @@ describe('FinBIF fetch', () => {
       return new Response(
         JSON.stringify({
           features: page,
-          total: totalFeatures,
-          pageSize: page.length,
+          numberMatched: totalFeatures,
+          numberReturned: page.length,
         }),
         {
           status: 200,
@@ -93,6 +93,7 @@ describe('FinBIF fetch', () => {
       expect(observations.length).toBe(totalFeatures)
       expect(maxConcurrentRequests).toBeGreaterThan(1)
       expect(fetchMock.mock.calls.length).toBeGreaterThan(1)
+      expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/collections/ahvenanmaa_points/items')
     } finally {
       vi.unstubAllGlobals()
     }

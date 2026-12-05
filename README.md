@@ -2,7 +2,7 @@
 
 ## 1. About NaturAtlasen
 
-NaturAtlasen is an interactive web application for exploring biodiversity and nature observations in Mariehamn, Åland. Choose between Nabben, Tullarns ängar, Badhusparken, and Ytternäs / Äspholm to view observations from FinBIF within a geographic radius around a preliminary search point.
+NaturAtlasen is an interactive web application for exploring biodiversity and nature observations in Mariehamn, Åland. Choose between Nabben, Tullarns ängar, and Badhusparken to view observations from FinBIF within a geographic radius around a preliminary search point.
 
 ## 2. Project purpose
 
@@ -11,9 +11,11 @@ The goal of this project is to make it easy to see which species and organism gr
 ## 3. Features
 
 - Choose between search radii of 250 m and 500 m.
-- Choose between Nabben, Tullarns ängar, Badhusparken, and Ytternäs / Äspholm.
+- Choose between Nabben, Tullarns ängar, and Badhusparken.
 - View the selected search radius as a circle on the map, with its radius and diameter shown.
-- Fetch observations from FinBIF through a Vite proxy in development mode.
+- Fetch observations from FinBIF through the local application server.
+- Cache observations and update timestamps in a server-side SQLite database.
+- Reuse shared locally saved observations without contacting FinBIF until an update is requested.
 - Filter observations geographically using the Haversine formula, keeping only those within the selected radius.
 - View summary statistics for the number of observations, unique taxa, organism groups, and observation years.
 - View a bar chart of observations by organism group.
@@ -33,7 +35,7 @@ The goal of this project is to make it easy to see which species and organism gr
 
 The project uses publicly available observations from FinBIF, retrieved from the following collection:
 
-- https://ogcapi.laji.fi/collections/lajiapi-connection/items
+- https://ogcapi.laji.fi/collections/ahvenanmaa_points/items
 
 The collection is called "All Data as Center Points" and provides the data used in the application's visualizations and statistics.
 
@@ -89,7 +91,7 @@ src/
 In development, the application fetches data through a Vite proxy to avoid CORS issues:
 
 ```text
-/api/finbif/collections/lajiapi-connection/items
+/api/finbif/collections/ahvenanmaa_points/items
 ```
 
 The Vite proxy forwards requests to FinBIF. The app sends the following parameters:
@@ -108,7 +110,6 @@ The app currently supports four preliminary search points:
 - Tullarns ängar: latitude 60.09512, longitude 19.94753
 - Nabben: latitude 60.1137829, longitude 19.9472856
 - Badhusparken: latitude 60.0987919, longitude 19.9267776
-- Ytternäs / Äspholm: latitude 60.0631308, longitude 19.9569922
 
 These coordinates are preliminary search points and should not be considered official boundaries for either area. The app first fetches observations from FinBIF within a geographic bounding box around the selected point, then filters them in TypeScript using the Haversine formula. This ensures that only observations within the selected radius are included in the statistics.
 

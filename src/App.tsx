@@ -7,13 +7,35 @@ import { StatCard } from './components/StatCard'
 import { TopTaxa } from './components/TopTaxa'
 import { YearChart } from './components/YearChart'
 import { AREAS, TULLARNS_ANGAR, type AreaConfig } from './data/locations'
-import { fetchFinbifObservations, getFinbifSourceUrl } from './services/finbif'
+import {
+  getCachedFinbifData,
+  getFinbifSourceUrl,
+  mapFeatureToObservation,
+  refreshCachedFinbifData,
+} from './services/finbif'
 import type { Observation } from './types/observation'
 import { filterObservationsByRadius } from './utils/distance'
 import { calculateObservationStats } from './utils/statistics'
 import './App.css'
 
 const MIN_LOADING_DURATION_MS = 500
+
+function formatUpdatedDate(value: string): string {
+  return new Intl.DateTimeFormat('sv-SE', {
+    dateStyle: 'long',
+  }).format(new Date(value))
+}
+
+function mapCachedFeatures(
+  features: Parameters<typeof mapFeatureToObservation>[0][],
+  area: AreaConfig,
+  radiusMeters: number,
+) {
+  return features
+    .map((feature) => mapFeatureToObservation(feature, area.center.lat, area.center.lon))
+    .filter((item): item is Observation => item !== null)
+    .filter((observation) => observation.distance <= radiusMeters)
+}
 
 function getGroupBreakdown(observations: Observation[]) {
   const groups = new Map<string, number>()
@@ -71,7 +93,7 @@ function App() {
   const [fetchedRadius, setFetchedRadius] = useState<number | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const observationCache = useRef<Map<string, Observation[]>>(new Map())
+  const [dataUpdatedAt, setDataUpdatedAt] = useState<string | null>(null)
   const mapRef = useRef<HTMLDivElement | null>(null)
 
   const filteredObservations = useMemo(
@@ -100,6 +122,7 @@ function App() {
     setObservations([])
     setFetchedRadius(null)
     setError(null)
+    setDataUpdatedAt(null)
   }
 
   function handleRadiusChange(radius: number) {
@@ -107,7 +130,32 @@ function App() {
     setObservations([])
     setFetchedRadius(null)
     setError(null)
+    setDataUpdatedAt(null)
   }
+
+  useEffect(() => {
+    let active = true
+
+    getCachedFinbifData(selectedArea.name, selectedRadius)
+      .then((record) => {
+        if (!active || !record) {
+          return
+        }
+
+        setObservations(mapCachedFeatures(record.features, selectedArea, selectedRadius))
+        setFetchedRadius(selectedRadius)
+        setDataUpdatedAt(record.updatedAt)
+      })
+      .catch(() => {
+        if (active) {
+          setError('Kunde inte läsa den lokala databasen.')
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [selectedArea, selectedRadius])
 
   useEffect(() => {
     if (!mapRef.current) {
@@ -156,24 +204,25 @@ function App() {
   }, [selectedArea, selectedRadius])
 
   async function handleFetchData() {
-    const cacheKey = `${selectedArea.name}:${selectedRadius}`
-    const cachedObservations = observationCache.current.get(cacheKey)
-
     const loadingStartedAt = Date.now()
     setLoading(true)
     setError(null)
     setFetchedRadius(null)
 
     try {
-      const nextObservations =
-        cachedObservations ?? (await fetchFinbifObservations(selectedArea, selectedRadius))
-
-      if (cachedObservations === undefined) {
-        observationCache.current.set(cacheKey, nextObservations)
+      const cachedRecord = await getCachedFinbifData(selectedArea.name, selectedRadius)
+      if (cachedRecord) {
+        setObservations(mapCachedFeatures(cachedRecord.features, selectedArea, selectedRadius))
+        setFetchedRadius(selectedRadius)
+        setDataUpdatedAt(cachedRecord.updatedAt)
+        return
       }
 
-      setObservations(nextObservations)
+      const savedRecord = await refreshCachedFinbifData(selectedArea.name, selectedRadius)
+
+      setObservations(mapCachedFeatures(savedRecord.features, selectedArea, selectedRadius))
       setFetchedRadius(selectedRadius)
+      setDataUpdatedAt(savedRecord.updatedAt)
     } catch (fetchError) {
       setObservations([])
       setError(
@@ -206,6 +255,9 @@ function App() {
 
       <p className="site-note">
         {selectedArea.description}
+        {dataUpdatedAt !== null ? (
+          <> <span>Data uppdaterad senast: {formatUpdatedDate(dataUpdatedAt)}.</span></>
+        ) : null}
         {fetchedRadius !== null ? (
           <> <a href={getFinbifSourceUrl(selectedArea, fetchedRadius)} target="_blank" rel="noreferrer">Visa data</a></>
         ) : null}
