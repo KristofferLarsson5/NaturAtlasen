@@ -7,18 +7,12 @@ import { StatCard } from './components/StatCard'
 import { TopTaxa } from './components/TopTaxa'
 import { YearChart } from './components/YearChart'
 import { AREAS, TULLARNS_ANGAR, type AreaConfig } from './data/locations'
-import {
-  getCachedFinbifData,
-  getFinbifSourceUrl,
-  mapFeatureToObservation,
-  refreshCachedFinbifData,
-} from './services/finbif'
+import { getFinbifSourceUrl, mapFeatureToObservation } from './services/finbif'
+import { fetchStaticObservations } from './services/staticObservations'
 import type { Observation } from './types/observation'
 import { filterObservationsByRadius } from './utils/distance'
 import { calculateObservationStats } from './utils/statistics'
 import './App.css'
-
-const MIN_LOADING_DURATION_MS = 500
 
 function formatUpdatedDate(value: string): string {
   return new Intl.DateTimeFormat('sv-SE', {
@@ -26,7 +20,7 @@ function formatUpdatedDate(value: string): string {
   }).format(new Date(value))
 }
 
-function mapCachedFeatures(
+function mapStaticFeatures(
   features: Parameters<typeof mapFeatureToObservation>[0][],
   area: AreaConfig,
   radiusMeters: number,
@@ -91,7 +85,7 @@ function App() {
   const [selectedRadius, setSelectedRadius] = useState<number>(250)
   const [observations, setObservations] = useState<Observation[]>([])
   const [fetchedRadius, setFetchedRadius] = useState<number | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [dataUpdatedAt, setDataUpdatedAt] = useState<string | null>(null)
   const mapRef = useRef<HTMLDivElement | null>(null)
@@ -123,6 +117,7 @@ function App() {
     setFetchedRadius(null)
     setError(null)
     setDataUpdatedAt(null)
+    setLoading(true)
   }
 
   function handleRadiusChange(radius: number) {
@@ -131,24 +126,30 @@ function App() {
     setFetchedRadius(null)
     setError(null)
     setDataUpdatedAt(null)
+    setLoading(true)
   }
 
   useEffect(() => {
     let active = true
 
-    getCachedFinbifData(selectedArea.name, selectedRadius)
-      .then((record) => {
-        if (!active || !record) {
+    fetchStaticObservations(selectedArea, selectedRadius)
+      .then((data) => {
+        if (!active) {
           return
         }
 
-        setObservations(mapCachedFeatures(record.features, selectedArea, selectedRadius))
+        setObservations(mapStaticFeatures(data.features, selectedArea, selectedRadius))
         setFetchedRadius(selectedRadius)
-        setDataUpdatedAt(record.updatedAt)
+        setDataUpdatedAt(data.updatedAt)
       })
       .catch(() => {
         if (active) {
-          setError('Kunde inte läsa den lokala databasen.')
+          setError('Kunde inte läsa den statiska observationsfilen.')
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false)
         }
       })
 
@@ -203,44 +204,6 @@ function App() {
     }
   }, [selectedArea, selectedRadius])
 
-  async function handleFetchData() {
-    const loadingStartedAt = Date.now()
-    setLoading(true)
-    setError(null)
-    setFetchedRadius(null)
-
-    try {
-      const cachedRecord = await getCachedFinbifData(selectedArea.name, selectedRadius)
-      if (cachedRecord) {
-        setObservations(mapCachedFeatures(cachedRecord.features, selectedArea, selectedRadius))
-        setFetchedRadius(selectedRadius)
-        setDataUpdatedAt(cachedRecord.updatedAt)
-        return
-      }
-
-      const savedRecord = await refreshCachedFinbifData(selectedArea.name, selectedRadius)
-
-      setObservations(mapCachedFeatures(savedRecord.features, selectedArea, selectedRadius))
-      setFetchedRadius(selectedRadius)
-      setDataUpdatedAt(savedRecord.updatedAt)
-    } catch (fetchError) {
-      setObservations([])
-      setError(
-        fetchError instanceof Error
-          ? fetchError.message
-          : 'Ett fel uppstod vid hämtningen av observationer från FinBIF.',
-      )
-    } finally {
-      const remainingLoadingTime = MIN_LOADING_DURATION_MS - (Date.now() - loadingStartedAt)
-
-      if (remainingLoadingTime > 0) {
-        await new Promise((resolve) => setTimeout(resolve, remainingLoadingTime))
-      }
-
-      setLoading(false)
-    }
-  }
-
   return (
     <div className="app-shell">
       <Header
@@ -249,7 +212,6 @@ function App() {
         onAreaChange={handleAreaChange}
         radius={selectedRadius}
         onRadiusChange={handleRadiusChange}
-        onFetchData={handleFetchData}
         loading={loading}
       />
 

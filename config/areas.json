@@ -1,0 +1,29 @@
+{
+  "tullarnsAngar": {
+    "name": "Tullarns ängar",
+    "slug": "tullarns-angar",
+    "center": {
+      "lat": 60.09512,
+      "lon": 19.94753
+    },
+    "description": "Preliminär sökpunkt för Tullarns ängar i Mariehamn."
+  },
+  "nabben": {
+    "name": "Nabben",
+    "slug": "nabben",
+    "center": {
+      "lat": 60.1137829,
+      "lon": 19.9472856
+    },
+    "description": "Preliminär sökpunkt för naturinventeringar i Mariehamn."
+  },
+  "badhusparken": {
+    "name": "Badhusparken",
+    "slug": "badhusparken",
+    "center": {
+      "lat": 60.0987919,
+      "lon": 19.9267776
+    },
+    "description": "Preliminär sökpunkt för Badhusparken i Mariehamn."
+  }
+}

@@ -6,7 +6,6 @@ type HeaderProps = {
   onAreaChange: (areaName: string) => void
   radius: number
   onRadiusChange: (value: number) => void
-  onFetchData: () => void
   loading: boolean
 }
 
@@ -16,7 +15,6 @@ export function Header({
   onAreaChange,
   radius,
   onRadiusChange,
-  onFetchData,
   loading,
 }: HeaderProps) {
   const radiusOptions = [250, 500]
@@ -57,29 +55,6 @@ export function Header({
             </button>
           ))}
         </div>
-
-        <button
-          type="button"
-          className={loading ? 'fetch-button is-loading' : 'fetch-button'}
-          onClick={onFetchData}
-          disabled={loading}
-        >
-          <span className="fetch-button__content">
-            {loading ? (
-              <>
-                <span className="loading-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                <span>Hämtar data…</span>
-              </>
-            ) : (
-              <>Hämta data från FinBIF</>
-            )}
-          </span>
-        </button>
-
       </div>
     </header>
   )

@@ -1,5 +1,8 @@
+import areaDefinitions from '../../config/areas.json'
+
 export type AreaConfig = {
   name: string
+  slug: string
   center: {
     lat: number
     lon: number
@@ -7,33 +10,9 @@ export type AreaConfig = {
   description: string
 }
 
-export const TULLARNS_ANGAR: AreaConfig = {
-  name: 'Tullarns ängar',
-  center: {
-    lat: 60.09512,
-    lon: 19.94753,
-  },
-  description: 'Preliminär sökpunkt för Tullarns ängar i Mariehamn.',
-}
-
-export const NABBEN: AreaConfig = {
-  name: 'Nabben',
-  center: {
-    lat: 60.1137829,
-    lon: 19.9472856,
-  },
-  description: 'Preliminär sökpunkt för naturinventeringar i Mariehamn.',
-}
-
-export const BADHUSPARKEN: AreaConfig = {
-  name: 'Badhusparken',
-  center: {
-    lat: 60.0987919,
-    lon: 19.9267776,
-  },
-  description: 'Preliminär sökpunkt för Badhusparken i Mariehamn.',
-}
-
+export const TULLARNS_ANGAR: AreaConfig = areaDefinitions.tullarnsAngar
+export const NABBEN: AreaConfig = areaDefinitions.nabben
+export const BADHUSPARKEN: AreaConfig = areaDefinitions.badhusparken
 export const AREAS: AreaConfig[] = [TULLARNS_ANGAR, NABBEN, BADHUSPARKEN]
 
 export function buildBoundingBox(

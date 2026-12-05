@@ -13,15 +13,15 @@ The goal of this project is to make it easy to see which species and organism gr
 - Choose between search radii of 250 m and 500 m.
 - Choose between Nabben, Tullarns ängar, and Badhusparken.
 - View the selected search radius as a circle on the map, with its radius and diameter shown.
-- Fetch observations from FinBIF through the local application server.
-- Cache observations and update timestamps in a server-side SQLite database.
-- Reuse shared locally saved observations without contacting FinBIF until an update is requested.
+- Display pre-generated FinBIF data from static JSON files.
+- Load data automatically when an area or search radius is selected.
+- Show when each dataset was last updated.
 - Filter observations geographically using the Haversine formula, keeping only those within the selected radius.
 - View summary statistics for the number of observations, unique taxa, organism groups, and observation years.
 - View a bar chart of observations by organism group.
 - View a chronological bar chart of observations by year.
 - Browse the 15 most common taxa.
-- See clear error messages when the API or data cannot be reached.
+- See a clear error message if a static data file cannot be loaded.
 
 ## 4. Technologies
 
@@ -37,7 +37,7 @@ The project uses publicly available observations from FinBIF, retrieved from the
 
 - https://ogcapi.laji.fi/collections/ahvenanmaa_points/items
 
-The collection is called "All Data as Center Points" and provides the data used in the application's visualizations and statistics.
+The `ahvenanmaa_points` collection provides the Åland observation data used in the application's visualizations and statistics.
 
 ## 6. Installation
 
@@ -84,34 +84,46 @@ src/
   main.tsx
   index.css
   App.css
+config/
+  areas.json
+public/
+  data/
+scripts/
+  update-static-data.mjs
+.github/
+  workflows/
+    pages.yml
 ```
 
-## 9. How the FinBIF API is used
+## 9. Static data and GitHub Pages
 
-In development, the application fetches data through a Vite proxy to avoid CORS issues:
+The browser reads pre-generated JSON files from `public/data`. It does not call FinBIF directly and does not need a server or database at runtime. The data update script retrieves the selected areas and radii from FinBIF and writes the files with an update timestamp.
+
+The GitHub Actions workflow deploys the site when changes are pushed to `main`. It also refreshes FinBIF data weekly and can be run manually from the repository's **Actions** tab.
+
+To enable hosting, open **Settings → Pages** in the GitHub repository and set the publishing source to **GitHub Actions**. The site will then be available at:
 
 ```text
-/api/finbif/collections/ahvenanmaa_points/items
+https://kristofferlarsson5.github.io/NaturAtlasen/
 ```
 
-The Vite proxy forwards requests to FinBIF. The app sends the following parameters:
+To refresh the datasets manually, open **Actions → Deploy GitHub Pages → Run workflow**. This updates the JSON files in the repository and publishes the refreshed site.
 
-- `bbox`
-- `limit`
-- `offset`
-- `f=json`
+To refresh data locally, run:
 
-After fetching the data, the app also filters observations in TypeScript so that observations outside the selected radius are not included in the statistics.
+```bash
+npm run update-data
+```
 
 ## 10. Geographic filtering
 
-The app currently supports four preliminary search points:
+The app currently supports three preliminary search points:
 
 - Tullarns ängar: latitude 60.09512, longitude 19.94753
 - Nabben: latitude 60.1137829, longitude 19.9472856
 - Badhusparken: latitude 60.0987919, longitude 19.9267776
 
-These coordinates are preliminary search points and should not be considered official boundaries for either area. The app first fetches observations from FinBIF within a geographic bounding box around the selected point, then filters them in TypeScript using the Haversine formula. This ensures that only observations within the selected radius are included in the statistics.
+These coordinates are preliminary search points and should not be considered official boundaries for either area. The update script fetches observations from FinBIF within a geographic bounding box around each selected point. The app then filters them in TypeScript using the Haversine formula, so only observations within the selected radius are included in the statistics.
 
 ## 11. Data quality and limitations
 
@@ -142,15 +154,15 @@ These coordinates are preliminary search points and should not be considered off
 
 ## 15. Troubleshooting
 
-### Problem: The app displays an error when fetching data from FinBIF
+### Problem: GitHub Pages does not show the site
 
-Make sure the Vite proxy is running and that you started the app with `npm run dev`.
+Check that **Settings → Pages** is set to **GitHub Actions**, and that the latest workflow run in the **Actions** tab completed successfully.
 
 ### Problem: No observations are displayed
 
 - Check that the selected radius is correct.
 - Check whether there are observations near the selected area.
-- Check the error message displayed in the app.
+- Check that the corresponding JSON file exists under `public/data`.
 
 ### Problem: TypeScript build errors
 
