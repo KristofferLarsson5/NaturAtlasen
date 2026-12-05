@@ -1,5 +1,7 @@
 # NaturAtlasen
 
+[Visit the live site](https://kristofferlarsson5.github.io/NaturAtlasen/)
+
 ## 1. About NaturAtlasen
 
 NaturAtlasen is an interactive web application for exploring biodiversity and nature observations in Mariehamn, Åland. Choose between Nabben, Tullarns ängar, and Badhusparken to view observations from FinBIF within a geographic radius around a preliminary search point.
