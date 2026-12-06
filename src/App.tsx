@@ -233,7 +233,7 @@ function App() {
 
       <section className="stats-grid" aria-label="Statistiköversikt">
         <StatCard label="Totalt antal observationer" value={stats.total} accent="green" />
-        <StatCard label="Antal unika taxa" value={stats.uniqueTaxa} accent="sand" />
+        <StatCard label="Antal unika arter" value={stats.uniqueTaxa} accent="sand" />
         <StatCard label="Antal organismgrupper" value={stats.groups} accent="green" />
         <StatCard label="Antal observationsår" value={stats.years} accent="blue" />
       </section>

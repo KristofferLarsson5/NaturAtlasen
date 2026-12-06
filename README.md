@@ -22,7 +22,7 @@ The goal of this project is to make it easy to see which species and organism gr
 - View summary statistics for the number of observations, unique taxa, organism groups, and observation years.
 - View a bar chart of observations by organism group.
 - View a chronological bar chart of observations by year.
-- Browse the 15 most common taxa.
+- Browse the 15 most common species.
 - See a clear error message if a static data file cannot be loaded.
 
 ## 4. Technologies
