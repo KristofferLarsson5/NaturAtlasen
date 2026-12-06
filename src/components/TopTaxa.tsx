@@ -8,6 +8,11 @@ type TopTaxaProps = {
   taxa: TopTaxon[]
 }
 
+function capitalizeFirstLetter(value: string): string {
+  const firstCharacter = value.charAt(0)
+  return firstCharacter.toLocaleUpperCase('sv-SE') + value.slice(1)
+}
+
 export function TopTaxa({ taxa }: TopTaxaProps) {
   return (
     <section className="card list-card">
@@ -21,7 +26,7 @@ export function TopTaxa({ taxa }: TopTaxaProps) {
             <li key={`${taxon.label}-${index}`} className="taxa-item">
               <div>
                 <span className="rank">#{index + 1}</span>
-                <strong>{taxon.label}</strong>
+                <strong>{capitalizeFirstLetter(taxon.label)}</strong>
                 <span className="scientific-name">{taxon.scientificName}</span>
               </div>
               <span className="taxa-count">{taxon.count}</span>
