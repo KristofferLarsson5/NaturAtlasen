@@ -336,15 +336,62 @@
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  align-items: center;
+  align-items: flex-start;
   border-bottom: 1px solid rgba(24, 55, 43, 0.08);
   padding-bottom: 10px;
 }
 
-.taxa-item > div {
+.taxa-photo {
+  flex: 0 0 124px;
+  width: 124px;
+  margin: 0;
+}
+
+.taxa-photo img,
+.taxa-photo__placeholder {
+  display: block;
+  width: 100%;
+  height: 88px;
+  border-radius: 12px;
+  background: rgba(93, 144, 119, 0.12);
+}
+
+.taxa-photo img {
+  object-fit: cover;
+}
+
+.taxa-photo__placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--forest-700);
+  font-size: 0.72rem;
+}
+
+.taxa-photo__credit {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  margin-top: 5px;
+  font-size: 0.65rem;
+  line-height: 1.25;
+}
+
+.taxa-photo__credit a {
+  color: var(--forest-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.taxa-item__details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.taxa-item__details strong {
+  overflow-wrap: anywhere;
 }
 
 .rank {
@@ -357,12 +404,35 @@
 .scientific-name {
   color: var(--forest-700);
   font-size: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .taxa-count {
+  flex-shrink: 0;
+  align-self: center;
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--forest-700);
+}
+
+@media (max-width: 600px) {
+  .taxa-item {
+    gap: 10px;
+  }
+
+  .taxa-photo {
+    flex-basis: 92px;
+    width: 92px;
+  }
+
+  .taxa-photo img,
+  .taxa-photo__placeholder {
+    height: 72px;
+  }
+
+  .taxa-photo__credit {
+    font-size: 0.6rem;
+  }
 }
 
 @media (max-width: 900px) {

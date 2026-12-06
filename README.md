@@ -22,7 +22,7 @@ The goal of this project is to make it easy to see which species and organism gr
 - View summary statistics for the number of observations, unique taxa, organism groups, and observation years.
 - View a bar chart of observations by organism group.
 - View a chronological bar chart of observations by year.
-- Browse the 15 most common species.
+- Browse the 15 most common species, with locally stored photographs and image credits.
 - See a clear error message if a static data file cannot be loaded.
 
 ## 4. Technologies
@@ -40,6 +40,8 @@ The project uses publicly available observations from FinBIF, retrieved from the
 - https://ogcapi.laji.fi/collections/ahvenanmaa_points/items
 
 The `ahvenanmaa_points` collection provides the Åland observation data used in the application's visualizations and statistics.
+
+Species photographs are stored in `public/images/species`. Each image's author, source, and license are recorded in `src/data/speciesPhotos.ts` and linked from the species list.
 
 ## 6. Installation
 
@@ -75,6 +77,7 @@ src/
     TopTaxa.tsx
   data/
     locations.ts
+    speciesPhotos.ts
   services/
     finbif.ts
   types/
@@ -90,6 +93,8 @@ config/
   areas.json
 public/
   data/
+  images/
+    species/
 scripts/
   update-static-data.mjs
 .github/
@@ -139,8 +144,9 @@ These coordinates are preliminary search points and should not be considered off
 ## 12. Licensing and attribution
 
 - The data source is FinBIF and its publicly available observations.
+- Species photographs are from Wikimedia Commons; each is credited with its source and license in the app, and marked when cropped for display.
 - Applicable licenses and terms of use may vary between datasets, images, and metadata.
-- Check the license before reusing photographs or other materials.
+- Check the linked license before reusing any photograph.
 - This application displays data retrieved from the API. It does not require users to log in or expose secret keys.
 
 ## 13. Known issues
