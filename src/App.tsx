@@ -14,12 +14,6 @@ import { filterObservationsByRadius } from './utils/distance'
 import { calculateObservationStats } from './utils/statistics'
 import './App.css'
 
-function formatUpdatedDate(value: string): string {
-  return new Intl.DateTimeFormat('sv-SE', {
-    dateStyle: 'long',
-  }).format(new Date(value))
-}
-
 function mapStaticFeatures(
   features: Parameters<typeof mapFeatureToObservation>[0][],
   area: AreaConfig,
@@ -84,21 +78,26 @@ function App() {
   const [selectedArea, setSelectedArea] = useState<AreaConfig>(TULLARNS_ANGAR)
   const [selectedRadius, setSelectedRadius] = useState<number>(250)
   const [observations, setObservations] = useState<Observation[]>([])
+  const [loadedArea, setLoadedArea] = useState<AreaConfig | null>(null)
   const [fetchedRadius, setFetchedRadius] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [dataUpdatedAt, setDataUpdatedAt] = useState<string | null>(null)
   const mapRef = useRef<HTMLDivElement | null>(null)
+  const mapInstanceRef = useRef<L.Map | null>(null)
+  const searchCircleRef = useRef<L.Circle | null>(null)
+  const areaMarkersRef = useRef(new Map<string, L.CircleMarker>())
+  const resultsArea = loadedArea ?? selectedArea
+  const resultsRadius = fetchedRadius ?? selectedRadius
 
   const filteredObservations = useMemo(
     () =>
       filterObservationsByRadius(
         observations,
-        selectedArea.center.lat,
-        selectedArea.center.lon,
-        selectedRadius,
+        resultsArea.center.lat,
+        resultsArea.center.lon,
+        resultsRadius,
       ),
-    [observations, selectedArea, selectedRadius],
+    [observations, resultsArea, resultsRadius],
   )
 
   const stats = useMemo(() => calculateObservationStats(filteredObservations), [filteredObservations])
@@ -113,19 +112,13 @@ function App() {
     }
 
     setSelectedArea(nextArea)
-    setObservations([])
-    setFetchedRadius(null)
     setError(null)
-    setDataUpdatedAt(null)
     setLoading(true)
   }
 
   function handleRadiusChange(radius: number) {
     setSelectedRadius(radius)
-    setObservations([])
-    setFetchedRadius(null)
     setError(null)
-    setDataUpdatedAt(null)
     setLoading(true)
   }
 
@@ -139,8 +132,8 @@ function App() {
         }
 
         setObservations(mapStaticFeatures(data.features, selectedArea, selectedRadius))
+        setLoadedArea(selectedArea)
         setFetchedRadius(selectedRadius)
-        setDataUpdatedAt(data.updatedAt)
       })
       .catch(() => {
         if (active) {
@@ -168,40 +161,61 @@ function App() {
       attributionControl: true,
       scrollWheelZoom: false,
     }).setView([60.10, 19.95], 12)
+    mapInstanceRef.current = map
+    searchCircleRef.current = null
+    areaMarkersRef.current.clear()
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
     }).addTo(map)
 
-    const searchCircle = L.circle(
-      [selectedArea.center.lat, selectedArea.center.lon],
-      {
+    return () => {
+      map.remove()
+    }
+  }, [])
+
+  useEffect(() => {
+    const map = mapInstanceRef.current
+    if (!map) {
+      return
+    }
+
+    const center: L.LatLngExpression = [selectedArea.center.lat, selectedArea.center.lon]
+    if (searchCircleRef.current) {
+      searchCircleRef.current.setLatLng(center)
+      searchCircleRef.current.setRadius(selectedRadius)
+    } else {
+      searchCircleRef.current = L.circle(center, {
         radius: selectedRadius,
         color: '#1f5d48',
         weight: 2,
         fillColor: '#5d9077',
         fillOpacity: 0.18,
-      },
-    ).addTo(map)
+      }).addTo(map)
+    }
 
     AREAS.forEach((area) => {
       const color = area.name === selectedArea.name ? '#1f5d48' : '#79a18d'
-      const marker = L.circleMarker([area.center.lat, area.center.lon], {
-        radius: area.name === selectedArea.name ? 9 : 7,
-        color: '#ffffff',
-        weight: 2,
-        fillColor: color,
-        fillOpacity: 1,
-      }).addTo(map)
+      const marker = areaMarkersRef.current.get(area.name)
+      if (marker) {
+        marker.setLatLng([area.center.lat, area.center.lon])
+        marker.setRadius(area.name === selectedArea.name ? 9 : 7)
+        marker.setStyle({ fillColor: color })
+      } else {
+        const newMarker = L.circleMarker([area.center.lat, area.center.lon], {
+          radius: area.name === selectedArea.name ? 9 : 7,
+          color: '#ffffff',
+          weight: 2,
+          fillColor: color,
+          fillOpacity: 1,
+        }).addTo(map)
 
-      marker.bindPopup(`${area.name}<br>${area.center.lat.toFixed(7)}, ${area.center.lon.toFixed(7)}`)
+        newMarker.bindPopup(`${area.name}<br>${area.center.lat.toFixed(7)}, ${area.center.lon.toFixed(7)}`)
+        areaMarkersRef.current.set(area.name, newMarker)
+      }
     })
 
-    map.fitBounds(searchCircle.getBounds(), { padding: [24, 24] })
-
-    return () => {
-      map.remove()
-    }
+    map.fitBounds(searchCircleRef.current.getBounds(), { padding: [24, 24] })
   }, [selectedArea, selectedRadius])
 
   return (
@@ -217,12 +231,17 @@ function App() {
 
       <p className="site-note">
         {selectedArea.description}
-        {dataUpdatedAt !== null ? (
-          <> <span>Data uppdaterad senast: {formatUpdatedDate(dataUpdatedAt)}.</span></>
+        {loadedArea !== null && fetchedRadius !== null ? (
+          <> <a href={getFinbifSourceUrl(loadedArea, fetchedRadius)} target="_blank" rel="noreferrer">Visa data</a></>
         ) : null}
-        {fetchedRadius !== null ? (
-          <> <a href={getFinbifSourceUrl(selectedArea, fetchedRadius)} target="_blank" rel="noreferrer">Visa data</a></>
-        ) : null}
+      </p>
+
+      <p className="loading-status" role="status" aria-live="polite">
+        {loading
+          ? loadedArea !== null && fetchedRadius !== null
+            ? `Hämtar ${selectedArea.name}. Visar tills vidare resultat för ${loadedArea.name}, ${fetchedRadius} m.`
+            : `Hämtar observationer för ${selectedArea.name}…`
+          : ''}
       </p>
 
       {error ? (
