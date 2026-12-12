@@ -106,21 +106,6 @@ scripts/
 
 The browser reads pre-generated JSON files from `public/data`. It does not call FinBIF directly and does not need a server or database at runtime. The data update script retrieves the selected areas and radii from FinBIF and writes the files with an update timestamp.
 
-The GitHub Actions workflow deploys the site when changes are pushed to `main`. It also refreshes FinBIF data weekly and can be run manually from the repository's **Actions** tab.
-
-To enable hosting, open **Settings → Pages** in the GitHub repository and set the publishing source to **GitHub Actions**. The site will then be available at:
-
-```text
-https://kristofferlarsson5.github.io/NaturAtlasen/
-```
-
-To refresh the datasets manually, open **Actions → Deploy GitHub Pages → Run workflow**. This updates the JSON files in the repository and publishes the refreshed site.
-
-To refresh data locally, run:
-
-```bash
-npm run update-data
-```
 
 ## 10. Geographic filtering
 
