@@ -1,6 +1,6 @@
 :root {
-  color: #18372b;
-  background-color: #f5f1e8;
+  color: #e8f0e9;
+  background-color: #122319;
   font-family: Inter, 'Segoe UI', sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -8,16 +8,23 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --forest-900: #18372b;
-  --forest-700: #2b5a46;
-  --forest-600: #417a62;
-  --forest-500: #5d9077;
-  --sand-100: #f5f1e8;
-  --sand-200: #e9dfca;
-  --sand-400: #d7c3a2;
-  --white: #ffffff;
-  --shadow: rgba(24, 55, 43, 0.12);
-  --danger: #9a2d2d;
+  color-scheme: dark;
+  --forest-950: #122319;
+  --forest-900: #1a3022;
+  --forest-850: #203a29;
+  --forest-800: #294733;
+  --forest-700: #386349;
+  --forest-600: #5a8967;
+  --forest-500: #8db58a;
+  --forest-300: #c4dda9;
+  --sand-100: #f3ead6;
+  --sand-200: #dacba8;
+  --sand-400: #c7a86f;
+  --white: #f4f7f2;
+  --muted: #bdcbbd;
+  --border: rgba(205, 226, 199, 0.16);
+  --shadow: rgba(0, 0, 0, 0.2);
+  --danger: #ffb5a8;
 }
 
 * {
@@ -32,8 +39,11 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: linear-gradient(180deg, #f7f5f1 0%, #edf2ee 100%);
-  color: var(--forest-900);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(76, 130, 82, 0.34), transparent 38rem),
+    radial-gradient(ellipse at 95% 35%, rgba(133, 119, 68, 0.16), transparent 35rem),
+    var(--forest-950);
+  color: var(--white);
 }
 
 button,
@@ -54,4 +64,9 @@ p {
 
 button {
   cursor: pointer;
+}
+
+::selection {
+  color: var(--forest-950);
+  background: var(--forest-300);
 }
