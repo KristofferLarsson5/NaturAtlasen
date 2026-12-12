@@ -1,6 +1,6 @@
 :root {
-  color: #e8f0e9;
-  background-color: #122319;
+  color: #263a2d;
+  background-color: #edf2eb;
   font-family: Inter, 'Segoe UI', sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -8,23 +8,23 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color-scheme: dark;
-  --forest-950: #122319;
-  --forest-900: #1a3022;
-  --forest-850: #203a29;
-  --forest-800: #294733;
-  --forest-700: #386349;
-  --forest-600: #5a8967;
-  --forest-500: #8db58a;
-  --forest-300: #c4dda9;
-  --sand-100: #f3ead6;
-  --sand-200: #dacba8;
-  --sand-400: #c7a86f;
-  --white: #f4f7f2;
-  --muted: #bdcbbd;
-  --border: rgba(205, 226, 199, 0.16);
-  --shadow: rgba(0, 0, 0, 0.2);
-  --danger: #ffb5a8;
+  color-scheme: light;
+  --forest-950: #263a2d;
+  --forest-900: #f7f9f5;
+  --forest-850: #e9f0e7;
+  --forest-800: #dce8da;
+  --forest-700: #385943;
+  --forest-600: #5d8064;
+  --forest-500: #7d9d76;
+  --forest-300: #c4d8b5;
+  --sand-100: #f7f3e9;
+  --sand-200: #846b45;
+  --sand-400: #bd9a5c;
+  --white: #fbfcf9;
+  --muted: #68796b;
+  --border: rgba(49, 77, 55, 0.12);
+  --shadow: rgba(44, 67, 47, 0.09);
+  --danger: #873e36;
 }
 
 * {
@@ -40,10 +40,11 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(76, 130, 82, 0.34), transparent 38rem),
-    radial-gradient(ellipse at 95% 35%, rgba(133, 119, 68, 0.16), transparent 35rem),
-    var(--forest-950);
-  color: var(--white);
+    radial-gradient(ellipse at 12% 0%, rgba(166, 194, 155, 0.3), transparent 38rem),
+    radial-gradient(ellipse at 95% 35%, rgba(208, 190, 145, 0.18), transparent 35rem),
+    var(--forest-850);
+  background-color: #edf2eb;
+  color: var(--forest-950);
 }
 
 button,

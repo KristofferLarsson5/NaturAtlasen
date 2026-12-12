@@ -12,11 +12,11 @@
   align-items: end;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 82% 0%, rgba(163, 193, 128, 0.22), transparent 25rem),
-    linear-gradient(125deg, #2a5037, #1d3828 72%);
-  border: 1px solid rgba(196, 221, 169, 0.24);
+    radial-gradient(ellipse at 82% 0%, rgba(181, 202, 158, 0.24), transparent 25rem),
+    linear-gradient(125deg, #e1ecdc, #edf2e8 72%);
+  border: 1px solid rgba(49, 77, 55, 0.12);
   border-radius: 28px;
-  box-shadow: 0 24px 70px var(--shadow);
+  box-shadow: 0 20px 55px var(--shadow);
   padding: clamp(26px, 4vw, 48px);
 }
 
@@ -26,9 +26,9 @@
   bottom: -155px;
   width: 310px;
   height: 310px;
-  border: 1px solid rgba(182, 210, 163, 0.1);
+  border: 1px solid rgba(89, 123, 80, 0.12);
   border-radius: 50%;
-  box-shadow: 0 0 0 34px rgba(182, 210, 163, 0.025), 0 0 0 68px rgba(182, 210, 163, 0.02);
+  box-shadow: 0 0 0 34px rgba(89, 123, 80, 0.035), 0 0 0 68px rgba(89, 123, 80, 0.025);
   content: '';
   pointer-events: none;
 }
@@ -43,7 +43,7 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 17px;
-  color: var(--forest-300);
+  color: var(--forest-700);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -61,7 +61,7 @@
 
 .page-header h1 {
   max-width: 720px;
-  color: var(--white);
+  color: var(--forest-950);
   font-size: clamp(2.15rem, 4vw, 3.8rem);
   line-height: 1.06;
   letter-spacing: -0.055em;
@@ -79,7 +79,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: var(--muted);
+  color: var(--forest-700);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -89,24 +89,24 @@
   min-height: 48px;
   border: 1px solid var(--border);
   border-radius: 13px;
-  background: rgba(16, 36, 24, 0.72);
-  color: var(--white);
+  background: rgba(251, 252, 249, 0.92);
+  color: var(--forest-950);
   padding: 11px 14px;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .area-picker select:hover {
-  border-color: rgba(182, 210, 163, 0.35);
+  border-color: rgba(56, 89, 67, 0.28);
 }
 
 .area-picker select option {
   background: var(--forest-900);
-  color: var(--white);
+  color: var(--forest-950);
 }
 
 .area-picker select:focus-visible,
 .radius-button:focus-visible {
-  outline: 3px solid rgba(182, 210, 163, 0.65);
+  outline: 3px solid rgba(93, 128, 100, 0.45);
   outline-offset: 3px;
 }
 
@@ -126,8 +126,8 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 10px 16px;
-  background: rgba(16, 36, 24, 0.55);
-  color: #d3dfd2;
+  background: rgba(251, 252, 249, 0.78);
+  color: var(--forest-700);
   font-size: 0.88rem;
   font-weight: 700;
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
@@ -135,14 +135,14 @@
 
 .radius-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: rgba(182, 210, 163, 0.38);
+  border-color: rgba(56, 89, 67, 0.28);
 }
 
 .radius-button.is-active {
   border-color: var(--forest-500);
   background: var(--forest-600);
   color: var(--white);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 16px rgba(44, 67, 47, 0.16);
 }
 
 .site-note {
@@ -164,7 +164,7 @@
 }
 
 .site-note a {
-  color: var(--forest-300);
+  color: var(--forest-700);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -172,8 +172,8 @@
 
 .error-banner {
   margin-top: 18px;
-  background: rgba(128, 42, 37, 0.25);
-  border: 1px solid rgba(255, 181, 168, 0.3);
+  background: #faece8;
+  border: 1px solid rgba(135, 62, 54, 0.2);
   border-radius: 15px;
   color: var(--danger);
   padding: 14px 16px;
@@ -189,9 +189,9 @@
 
 .stat-card,
 .card {
-  background: linear-gradient(145deg, rgba(38, 65, 45, 0.97), rgba(29, 52, 36, 0.97));
+  background: linear-gradient(145deg, rgba(251, 252, 249, 0.97), rgba(245, 249, 243, 0.97));
   border: 1px solid var(--border);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 30px rgba(44, 67, 47, 0.055);
 }
 
 .stat-card {
@@ -204,7 +204,7 @@
 
 .stat-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(182, 210, 163, 0.27);
+  border-color: rgba(56, 89, 67, 0.2);
 }
 
 .stat-card::after {
@@ -213,7 +213,7 @@
   bottom: -44px;
   width: 110px;
   height: 110px;
-  border: 1px solid rgba(182, 210, 163, 0.08);
+  border: 1px solid rgba(56, 89, 67, 0.08);
   border-radius: 50%;
   content: '';
 }
@@ -241,7 +241,7 @@
 
 .stat-value {
   display: block;
-  color: var(--white);
+  color: var(--forest-950);
   font-size: clamp(1.8rem, 2.4vw, 2.7rem);
   line-height: 1;
   letter-spacing: -0.06em;
@@ -261,7 +261,7 @@
 
 .chart-card h2,
 .list-card h2 {
-  color: var(--white);
+  color: var(--forest-950);
   font-size: 1.12rem;
   letter-spacing: -0.02em;
   margin-bottom: 20px;
@@ -281,7 +281,7 @@
 }
 
 .bar-label {
-  color: #c2d0c3;
+  color: var(--forest-700);
   font-size: 0.88rem;
   font-weight: 600;
   overflow: hidden;
@@ -292,14 +292,14 @@
   width: 100%;
   height: 9px;
   border-radius: 999px;
-  background: rgba(173, 197, 165, 0.12);
+  background: rgba(105, 139, 96, 0.13);
   overflow: hidden;
 }
 
 .bar-fill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #7eaa7c, #b6d2a3);
+  background: linear-gradient(90deg, #6f986d, #9fb88c);
   border-radius: inherit;
 }
 
@@ -308,7 +308,7 @@
 }
 
 .bar-value {
-  color: var(--white);
+  color: var(--forest-950);
   font-size: 0.88rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -338,7 +338,7 @@
 
 .map-panel__header h2 {
   margin: 0;
-  color: var(--white);
+  color: var(--forest-950);
   font-size: 1.2rem;
 }
 
@@ -376,9 +376,9 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: rgba(126, 170, 124, 0.95);
-  border: 2px solid var(--white);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  background: rgba(92, 136, 91, 0.95);
+  border: 2px solid #fff;
+  box-shadow: 0 5px 12px rgba(44, 67, 47, 0.2);
 }
 
 .map-marker.is-active {
@@ -399,7 +399,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  background: rgba(17, 38, 26, 0.4);
+  background: rgba(233, 240, 231, 0.65);
   border: 1px solid var(--border);
   border-radius: 13px;
   padding: 14px 15px;
@@ -408,7 +408,7 @@
 .coordinate-item strong {
   display: block;
   margin-bottom: 5px;
-  color: var(--white);
+  color: var(--forest-950);
 }
 
 .coordinate-item span {
@@ -418,7 +418,7 @@
 }
 
 .coordinate-item a {
-  color: var(--forest-300);
+  color: var(--forest-700);
   font-size: 0.86rem;
   font-weight: 700;
   text-decoration: underline;
@@ -460,7 +460,7 @@
   width: 100%;
   height: 88px;
   border-radius: 11px;
-  background: rgba(173, 197, 165, 0.1);
+  background: rgba(105, 139, 96, 0.12);
 }
 
 .taxa-photo img {
@@ -503,12 +503,12 @@
 }
 
 .taxa-item__details strong {
-  color: var(--white);
+  color: var(--forest-950);
   overflow-wrap: anywhere;
 }
 
 .rank {
-  color: var(--forest-300);
+  color: var(--forest-700);
   font-size: 0.72rem;
   font-weight: 800;
   margin-bottom: 2px;
