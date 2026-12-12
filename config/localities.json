@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Lågskär (Lemland)",
+    "slug": "ahvenanmaa-lagskar",
+    "municipality": "Lemland",
+    "locality": "Lemland, Lågskär"
+  },
+  {
+    "name": "Husö (Finström)",
+    "slug": "ahvenanmaa-huso",
+    "municipality": "Finström",
+    "locality": "Husö"
+  },
+  {
+    "name": "Styrsingsudden (Eckerö)",
+    "slug": "ahvenanmaa-styrsingsudden",
+    "municipality": "Eckerö",
+    "locality": "Eckerö, Styrsingsudden"
+  },
+  {
+    "name": "Nåtö (Lemland)",
+    "slug": "ahvenanmaa-nato",
+    "municipality": "Lemland",
+    "locality": "Nåtö"
+  },
+  {
+    "name": "Hamnön lintulava (Kökar)",
+    "slug": "ahvenanmaa-hamnon-lintulava",
+    "municipality": "Kökar",
+    "locality": "Kökar, Hamnön lintulava"
+  },
+  {
+    "name": "Sonnboda paloasema (Föglö)",
+    "slug": "ahvenanmaa-sonnboda-paloasema",
+    "municipality": "Föglö",
+    "locality": "Sonnboda paloasema"
+  },
+  {
+    "name": "Torpfjärden lintutorni (Jomala)",
+    "slug": "ahvenanmaa-torpfjarden-lintutorni",
+    "municipality": "Jomala",
+    "locality": "Jomala, Torpfjärden lintutorni"
+  },
+  {
+    "name": "Hamnö (Kökar)",
+    "slug": "ahvenanmaa-hamno",
+    "municipality": "Kökar",
+    "locality": "Kökar, Hamnö"
+  },
+  {
+    "name": "Möckelö, 5352 (668:310) (Jomala)",
+    "slug": "ahvenanmaa-mockelo-5352",
+    "municipality": "Jomala",
+    "locality": "Jomala, Möckelö, 5352 (668:310)"
+  },
+  {
+    "name": "Signilskär lintuasema (Hammarland)",
+    "slug": "ahvenanmaa-signilskar-lintuasema",
+    "municipality": "Hammarland",
+    "locality": "Hammarland, Signilskär lintuasema"
+  },
+  {
+    "name": "Västerfjärden (Kökar)",
+    "slug": "ahvenanmaa-vasterfjarden",
+    "municipality": "Kökar",
+    "locality": "Kökar, Västerfjärden"
+  },
+  {
+    "name": "Överboda lintulava (Kökar)",
+    "slug": "ahvenanmaa-overboda-lintulava",
+    "municipality": "Kökar",
+    "locality": "Kökar, Överboda, lintulava"
+  },
+  {
+    "name": "Västeränga (Lemland)",
+    "slug": "ahvenanmaa-vasteranga",
+    "municipality": "Lemland",
+    "locality": "Västeränga"
+  },
+  {
+    "name": "Karlby (Kökar)",
+    "slug": "ahvenanmaa-karlby",
+    "municipality": "Kökar",
+    "locality": "Kökar, Karlby"
+  },
+  {
+    "name": "Haga (Saltvik)",
+    "slug": "ahvenanmaa-haga",
+    "municipality": "Saltvik",
+    "locality": "Saltvik, Haga"
+  }
+]

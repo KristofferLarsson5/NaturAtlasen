@@ -6,7 +6,7 @@ import { Header } from './components/Header'
 import { StatCard } from './components/StatCard'
 import { TopTaxa } from './components/TopTaxa'
 import { YearChart } from './components/YearChart'
-import { AREAS, TULLARNS_ANGAR, type AreaConfig } from './data/locations'
+import { AREAS, RADIUS_AREAS, TULLARNS_ANGAR, type AreaConfig } from './data/locations'
 import { getFinbifSourceUrl, mapFeatureToObservation } from './services/finbif'
 import { fetchStaticObservations } from './services/staticObservations'
 import type { Observation } from './types/observation'
@@ -19,10 +19,16 @@ function mapStaticFeatures(
   area: AreaConfig,
   radiusMeters: number,
 ) {
+  const center = area.kind === 'radius' ? area.center : undefined
+
   return features
-    .map((feature) => mapFeatureToObservation(feature, area.center.lat, area.center.lon))
+    .map((feature) => mapFeatureToObservation(feature, center?.lat, center?.lon))
     .filter((item): item is Observation => item !== null)
-    .filter((observation) => observation.distance <= radiusMeters)
+    .filter(
+      (observation) =>
+        area.kind === 'locality' ||
+        (observation.distance !== null && observation.distance <= radiusMeters),
+    )
 }
 
 function getGroupBreakdown(observations: Observation[]) {
@@ -85,18 +91,24 @@ function App() {
   const mapRef = useRef<HTMLDivElement | null>(null)
   const mapInstanceRef = useRef<L.Map | null>(null)
   const searchCircleRef = useRef<L.Circle | null>(null)
+  const observationLayerRef = useRef<L.LayerGroup | null>(null)
   const areaMarkersRef = useRef(new Map<string, L.CircleMarker>())
   const resultsArea = loadedArea ?? selectedArea
   const resultsRadius = fetchedRadius ?? selectedRadius
 
   const filteredObservations = useMemo(
-    () =>
-      filterObservationsByRadius(
+    () => {
+      if (resultsArea.kind === 'locality') {
+        return observations
+      }
+
+      return filterObservationsByRadius(
         observations,
         resultsArea.center.lat,
         resultsArea.center.lon,
         resultsRadius,
-      ),
+      )
+    },
     [observations, resultsArea, resultsRadius],
   )
 
@@ -133,7 +145,7 @@ function App() {
 
         setObservations(mapStaticFeatures(data.features, selectedArea, selectedRadius))
         setLoadedArea(selectedArea)
-        setFetchedRadius(selectedRadius)
+        setFetchedRadius(selectedArea.kind === 'radius' ? selectedRadius : null)
       })
       .catch(() => {
         if (active) {
@@ -168,15 +180,59 @@ function App() {
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
     }).addTo(map)
+    observationLayerRef.current = L.layerGroup().addTo(map)
 
     return () => {
       map.remove()
+      observationLayerRef.current = null
     }
   }, [])
 
   useEffect(() => {
     const map = mapInstanceRef.current
-    if (!map) {
+    const observationLayer = observationLayerRef.current
+    if (!map || !observationLayer) {
+      return
+    }
+
+    observationLayer.clearLayers()
+
+    if (selectedArea.kind === 'locality') {
+      searchCircleRef.current?.remove()
+      searchCircleRef.current = null
+      areaMarkersRef.current.forEach((marker) => marker.remove())
+      areaMarkersRef.current.clear()
+
+      if (loadedArea?.slug !== selectedArea.slug) {
+        map.setView([60, 20], 8)
+        return
+      }
+
+      const bounds = L.latLngBounds([])
+      filteredObservations.forEach((observation) => {
+        const marker = L.circleMarker([observation.latitude, observation.longitude], {
+          radius: 4,
+          color: '#ffffff',
+          weight: 1,
+          fillColor: '#4b8055',
+          fillOpacity: 0.78,
+        })
+        const popup = document.createElement('div')
+        const name = document.createElement('strong')
+        name.textContent = observation.swedishName ?? observation.scientificName
+        const date = document.createElement('div')
+        date.textContent = observation.date
+        popup.append(name, date)
+        marker.bindPopup(popup)
+        observationLayer.addLayer(marker)
+        bounds.extend([observation.latitude, observation.longitude])
+      })
+
+      if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 })
+      } else {
+        map.setView([60, 20], 8)
+      }
       return
     }
 
@@ -194,7 +250,7 @@ function App() {
       }).addTo(map)
     }
 
-    AREAS.forEach((area) => {
+    RADIUS_AREAS.forEach((area) => {
       const color = area.name === selectedArea.name ? '#1f5d48' : '#79a18d'
       const marker = areaMarkersRef.current.get(area.name)
       if (marker) {
@@ -216,7 +272,7 @@ function App() {
     })
 
     map.fitBounds(searchCircleRef.current.getBounds(), { padding: [24, 24] })
-  }, [selectedArea, selectedRadius])
+  }, [filteredObservations, loadedArea, selectedArea, selectedRadius])
 
   return (
     <div className="app-shell">
@@ -231,15 +287,15 @@ function App() {
 
       <p className="site-note">
         {selectedArea.description}
-        {loadedArea !== null && fetchedRadius !== null ? (
-          <> <a href={getFinbifSourceUrl(loadedArea, fetchedRadius)} target="_blank" rel="noreferrer">Visa data</a></>
+        {loadedArea !== null ? (
+          <> <a href={getFinbifSourceUrl(loadedArea, fetchedRadius ?? undefined)} target="_blank" rel="noreferrer">Visa data</a></>
         ) : null}
       </p>
 
       <p className="loading-status" role="status" aria-live="polite">
         {loading
-          ? loadedArea !== null && fetchedRadius !== null
-            ? `Hämtar ${selectedArea.name}. Visar tills vidare resultat för ${loadedArea.name}, ${fetchedRadius} m.`
+          ? loadedArea !== null
+            ? `Hämtar ${selectedArea.name}. Visar tills vidare resultat för ${loadedArea.name}${loadedArea.kind === 'radius' && fetchedRadius !== null ? `, ${fetchedRadius} m` : ''}.`
             : `Hämtar observationer för ${selectedArea.name}…`
           : ''}
       </p>
@@ -268,9 +324,11 @@ function App() {
 
       <section className="map-panel card" aria-label="Översikt över koordinater">
         <div className="map-panel__header">
-          <h2>Sökområde på karta</h2>
+          <h2>{selectedArea.kind === 'radius' ? 'Sökområde på karta' : 'Observationsplatser på karta'}</h2>
           <span>
-            {selectedArea.name} · {selectedRadius} m radie ({selectedRadius * 2} m diameter)
+            {selectedArea.kind === 'radius'
+              ? `${selectedArea.name} · ${selectedRadius} m radie (${selectedRadius * 2} m diameter)`
+              : `${selectedArea.name} · ${filteredObservations.length.toLocaleString('sv-SE')} observationer`}
           </span>
         </div>
 
@@ -278,11 +336,22 @@ function App() {
           ref={mapRef}
           className="map-viewport"
           role="img"
-          aria-label={`Karta över ${selectedArea.name} med sökradie ${selectedRadius} meter`}
+          aria-label={
+            selectedArea.kind === 'radius'
+              ? `Karta över ${selectedArea.name} med sökradie ${selectedRadius} meter`
+              : `Karta med observationspunkter för ${selectedArea.name}`
+          }
         />
 
         <div className="coordinate-list">
-          {AREAS.map((area) => (
+          {selectedArea.kind === 'locality' ? (
+            <div className="coordinate-item">
+              <div>
+                <strong>{selectedArea.name}</strong>
+                <span>{filteredObservations.length.toLocaleString('sv-SE')} observationer med denna platsangivelse.</span>
+              </div>
+            </div>
+          ) : RADIUS_AREAS.map((area) => (
             <div key={area.name} className="coordinate-item">
               <div>
                 <strong>{area.name}</strong>

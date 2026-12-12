@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { TULLARNS_ANGAR } from '../data/locations'
+import { LOCALITY_AREAS, TULLARNS_ANGAR } from '../data/locations'
 import { fetchStaticObservations } from './staticObservations'
 
 describe('static observations', () => {
@@ -25,5 +25,16 @@ describe('static observations', () => {
     await expect(fetchStaticObservations(TULLARNS_ANGAR, 250)).rejects.toThrow(
       'Kunde inte läsa observationsdata.',
     )
+  })
+
+  it('loads all static observations for a locality without a radius', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ features: [], updatedAt: '2026-12-05T00:00:00.000Z' })),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    await fetchStaticObservations(LOCALITY_AREAS[0])
+
+    expect(String(fetchMock.mock.calls[0]?.[0])).toMatch(/data\/ahvenanmaa-lagskar\.json$/)
   })
 })

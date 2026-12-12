@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import areaDefinitions from '../config/areas.json' with { type: 'json' }
+import localityDefinitions from '../config/localities.json' with { type: 'json' }
 
 const collection = 'ahvenanmaa_points'
 const pageLimit = 10000
@@ -35,8 +36,14 @@ function keepDisplayFields(feature) {
       Aika: properties.Aika ?? null,
       Keruu_aloitus_pvm: properties.Keruu_aloitus_pvm ?? null,
       Lataus_pvm: properties.Lataus_pvm ?? null,
+      Kunta: properties.Kunta ?? null,
+      Sijainti: properties.Sijainti ?? null,
     },
   }
+}
+
+function quoteCqlValue(value) {
+  return `'${value.replace(/'/g, "''")}'`
 }
 
 async function fetchAreaFeatures(area, radiusMeters) {
@@ -76,6 +83,45 @@ async function fetchAreaFeatures(area, radiusMeters) {
   return features.map(keepDisplayFields)
 }
 
+async function fetchLocalityFeatures(locality) {
+  const features = []
+  let offset = 0
+  let total = Infinity
+
+  while (offset < total) {
+    const filter = `Kunta = ${quoteCqlValue(locality.municipality)} AND Sijainti = ${quoteCqlValue(locality.locality)}`
+    const params = new URLSearchParams({
+      'filter-lang': 'cql2-text',
+      filter,
+      limit: String(pageLimit),
+      offset: String(offset),
+      properties: 'Tieteellinen_nimi,Alkuperainen_nimi,Ruotsinkielinen_nimi,Elioryhma,Aika,Keruu_aloitus_pvm,Lataus_pvm,Kunta,Sijainti',
+      f: 'json',
+    })
+    const response = await fetch(
+      `https://ogcapi.laji.fi/collections/${collection}/items?${params.toString()}`,
+    )
+
+    if (!response.ok) {
+      throw new Error(`FinBIF svarade med status ${response.status} för ${locality.name}.`)
+    }
+
+    const page = await response.json()
+    const pageFeatures = Array.isArray(page.features) ? page.features : []
+    features.push(...pageFeatures)
+    total = Number(page.numberMatched ?? page.total ?? features.length)
+
+    const returned = Number(page.numberReturned ?? page.pageSize ?? pageFeatures.length)
+    if (!Number.isFinite(total) || returned <= 0 || pageFeatures.length === 0) {
+      break
+    }
+
+    offset += returned
+  }
+
+  return features.map(keepDisplayFields)
+}
+
 await mkdir(outputDirectory, { recursive: true })
 
 for (const area of Object.values(areaDefinitions)) {
@@ -89,4 +135,15 @@ for (const area of Object.values(areaDefinitions)) {
     )
     console.log(`Saved ${features.length} observations: ${area.name} (${radius} m)`)
   }
+}
+
+for (const locality of localityDefinitions) {
+  const features = await fetchLocalityFeatures(locality)
+  const filePath = new URL(`../public/data/${locality.slug}.json`, import.meta.url)
+  await writeFile(
+    filePath,
+    `${JSON.stringify({ updatedAt, features })}\n`,
+    'utf8',
+  )
+  console.log(`Saved ${features.length} observations: ${locality.name}`)
 }

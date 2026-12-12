@@ -18,6 +18,8 @@ export function Header({
   loading,
 }: HeaderProps) {
   const radiusOptions = [250, 500]
+  const radiusAreas = areas.filter((area) => area.kind === 'radius')
+  const localityAreas = areas.filter((area) => area.kind === 'locality')
 
   return (
     <header className="page-header">
@@ -28,33 +30,46 @@ export function Header({
 
       <div className="header-meta">
         <label className="area-picker">
-          <span>Välj område</span>
+          <span>Välj plats</span>
           <select
             value={selectedArea.name}
             onChange={(event) => onAreaChange(event.target.value)}
             disabled={loading}
           >
-            {areas.map((area) => (
-              <option key={area.name} value={area.name}>
-                {area.name}
-              </option>
-            ))}
+            <optgroup label="Mariehamn · sökradie">
+              {radiusAreas.map((area) => (
+                <option key={area.name} value={area.name}>
+                  {area.name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Åland · platsangivelser">
+              {localityAreas.map((area) => (
+                <option key={area.name} value={area.name}>
+                  {area.name}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
 
-        <div className="radius-picker" aria-label="Välj sökradie">
-          {radiusOptions.map((option) => (
-            <button
-              key={option}
-              type="button"
-              className={option === radius ? 'radius-button is-active' : 'radius-button'}
-              onClick={() => onRadiusChange(option)}
-              disabled={loading}
-            >
-              {option} meter
-            </button>
-          ))}
-        </div>
+        {selectedArea.kind === 'radius' ? (
+          <div className="radius-picker" aria-label="Välj sökradie">
+            {radiusOptions.map((option) => (
+              <button
+                key={option}
+                type="button"
+                className={option === radius ? 'radius-button is-active' : 'radius-button'}
+                onClick={() => onRadiusChange(option)}
+                disabled={loading}
+              >
+                {option} meter
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="area-mode-note">Visar alla rapporter med denna platsangivelse.</p>
+        )}
       </div>
     </header>
   )

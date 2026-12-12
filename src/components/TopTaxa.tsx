@@ -50,9 +50,11 @@ export function TopTaxa({ taxa }: TopTaxaProps) {
                     </figcaption>
                   </figure>
                 ) : (
-                  <div className="taxa-photo__placeholder" aria-hidden="true">
-                    Bild saknas
-                  </div>
+                  <figure className="taxa-photo">
+                    <div className="taxa-photo__placeholder" aria-hidden="true">
+                      Bild saknas
+                    </div>
+                  </figure>
                 )}
                 <div className="taxa-item__details">
                   <span className="rank">#{index + 1}</span>

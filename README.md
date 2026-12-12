@@ -4,7 +4,7 @@
 
 ## 1. About NaturAtlasen
 
-NaturAtlasen is an interactive web application for exploring biodiversity and nature observations in Mariehamn, Åland. Choose between Nabben, Tullarns ängar, and Badhusparken to view observations from FinBIF within a geographic radius around a preliminary search point.
+NaturAtlasen is an interactive web application for exploring biodiversity and nature observations in Mariehamn and across Åland. Choose a Mariehamn search area to view observations within a radius, or choose one of the selected Åland localities to view records with that exact FinBIF place label.
 
 ## 2. Project purpose
 
@@ -13,8 +13,9 @@ The goal of this project is to make it easy to see which species and organism gr
 ## 3. Features
 
 - Choose between search radii of 250 m and 500 m.
-- Choose between Nabben, Tullarns ängar, and Badhusparken.
+- Choose between Nabben, Tullarns ängar, and Badhusparken, or select one of 15 Åland locality labels.
 - View the selected search radius as a circle on the map, with its radius and diameter shown.
+- View all records matching a selected Åland municipality and exact locality label, with their observation coordinates plotted on the map.
 - Display pre-generated FinBIF data from static JSON files.
 - Load data automatically when an area or search radius is selected.
 - Show when each dataset was last updated.
@@ -91,6 +92,7 @@ src/
   App.css
 config/
   areas.json
+  localities.json
 public/
   data/
   images/
@@ -104,18 +106,20 @@ scripts/
 
 ## 9. Static data and GitHub Pages
 
-The browser reads pre-generated JSON files from `public/data`. It does not call FinBIF directly and does not need a server or database at runtime. The data update script retrieves the selected areas and radii from FinBIF and writes the files with an update timestamp.
+The browser reads pre-generated JSON files from `public/data`. It does not call FinBIF directly and does not need a server or database at runtime. The data update script retrieves the three Mariehamn areas for both radii and the 15 configured Åland localities from FinBIF, then writes the files with an update timestamp. Locality files are filtered by the exact municipality and `Sijainti` label.
 
 
 ## 10. Geographic filtering
 
-The app currently supports three preliminary search points:
+The app supports two geographic selection modes. For the three preliminary Mariehamn search points:
 
 - Tullarns ängar: latitude 60.09512, longitude 19.94753
 - Nabben: latitude 60.1137829, longitude 19.9472856
 - Badhusparken: latitude 60.0987919, longitude 19.9267776
 
 These coordinates are preliminary search points and should not be considered official boundaries for either area. The update script fetches observations from FinBIF within a geographic bounding box around each selected point. The app then filters them in TypeScript using the Haversine formula, so only observations within the selected radius are included in the statistics.
+
+For Åland locality presets, the app loads all records matching both the configured municipality and exact FinBIF locality label. The radius control is hidden in this mode, and the matching records' point coordinates are shown on the map. FinBIF locality labels are free text and may include broad place names or codes; coordinates may also be approximate or obscured.
 
 ## 11. Data quality and limitations
 

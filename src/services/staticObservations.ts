@@ -8,10 +8,21 @@ export type StaticObservationData = {
 
 export async function fetchStaticObservations(
   area: AreaConfig,
-  radiusMeters: number,
+  radiusMeters?: number,
 ): Promise<StaticObservationData> {
+  const fileName =
+    area.kind === 'locality'
+      ? `${area.slug}.json`
+      : radiusMeters === undefined
+        ? null
+        : `${area.slug}-${radiusMeters}.json`
+
+  if (fileName === null) {
+    throw new Error('En sökradie krävs för det valda området.')
+  }
+
   const response = await fetch(
-    `${import.meta.env.BASE_URL}data/${area.slug}-${radiusMeters}.json`,
+    `${import.meta.env.BASE_URL}data/${fileName}`,
   )
 
   if (!response.ok) {

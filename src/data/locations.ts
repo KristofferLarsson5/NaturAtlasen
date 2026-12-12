@@ -1,19 +1,47 @@
 import areaDefinitions from '../../config/areas.json'
+import localityDefinitions from '../../config/localities.json'
 
-export type AreaConfig = {
+type AreaBase = {
   name: string
   slug: string
+  description: string
+}
+
+export type RadiusAreaConfig = AreaBase & {
+  kind: 'radius'
   center: {
     lat: number
     lon: number
   }
-  description: string
 }
 
-export const TULLARNS_ANGAR: AreaConfig = areaDefinitions.tullarnsAngar
-export const NABBEN: AreaConfig = areaDefinitions.nabben
-export const BADHUSPARKEN: AreaConfig = areaDefinitions.badhusparken
-export const AREAS: AreaConfig[] = [TULLARNS_ANGAR, NABBEN, BADHUSPARKEN]
+export type LocalityAreaConfig = AreaBase & {
+  kind: 'locality'
+  municipality: string
+  locality: string
+}
+
+export type AreaConfig = RadiusAreaConfig | LocalityAreaConfig
+
+function createRadiusArea(
+  area: (typeof areaDefinitions)[keyof typeof areaDefinitions],
+): RadiusAreaConfig {
+  return {
+    ...area,
+    kind: 'radius',
+  }
+}
+
+export const TULLARNS_ANGAR = createRadiusArea(areaDefinitions.tullarnsAngar)
+export const NABBEN = createRadiusArea(areaDefinitions.nabben)
+export const BADHUSPARKEN = createRadiusArea(areaDefinitions.badhusparken)
+export const RADIUS_AREAS: RadiusAreaConfig[] = [TULLARNS_ANGAR, NABBEN, BADHUSPARKEN]
+export const LOCALITY_AREAS: LocalityAreaConfig[] = localityDefinitions.map((place) => ({
+  ...place,
+  kind: 'locality',
+  description: `Visar alla observationer med platsangivelsen "${place.locality}".`,
+}))
+export const AREAS: AreaConfig[] = [...RADIUS_AREAS, ...LOCALITY_AREAS]
 
 export function buildBoundingBox(
   latitude: number,

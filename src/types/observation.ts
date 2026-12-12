@@ -7,7 +7,7 @@ export type Observation = {
   year: number | null
   latitude: number
   longitude: number
-  distance: number
+  distance: number | null
 }
 
 export type ObservationFeature = {

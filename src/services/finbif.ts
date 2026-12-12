@@ -7,7 +7,28 @@ const DEFAULT_LIMIT = 10000
 const FINBIF_COLLECTION = 'ahvenanmaa_points'
 const FINBIF_ITEMS_URL = `https://ogcapi.laji.fi/collections/${FINBIF_COLLECTION}/items`
 
-export function getFinbifSourceUrl(area: AreaConfig, radiusMeters: number): string {
+function quoteCqlValue(value: string): string {
+  return `'${value.replace(/'/g, "''")}'`
+}
+
+export function getFinbifSourceUrl(area: AreaConfig, radiusMeters?: number): string {
+  if (area.kind === 'locality') {
+    const filter = `Kunta = ${quoteCqlValue(area.municipality)} AND Sijainti = ${quoteCqlValue(area.locality)}`
+    const params = new URLSearchParams({
+      'filter-lang': 'cql2-text',
+      filter,
+      limit: String(DEFAULT_LIMIT),
+      offset: '0',
+      f: 'json',
+    })
+
+    return `${FINBIF_ITEMS_URL}?${params.toString()}`
+  }
+
+  if (radiusMeters === undefined) {
+    throw new Error('En sökradie krävs för det valda området.')
+  }
+
   const params = new URLSearchParams({
     bbox: buildBoundingBox(area.center.lat, area.center.lon, radiusMeters).join(','),
     limit: String(DEFAULT_LIMIT),
@@ -65,8 +86,8 @@ function translateFinnishGroupName(groupName: string | null): string {
 
 export function mapFeatureToObservation(
   feature: ObservationFeature,
-  centerLatitude: number,
-  centerLongitude: number,
+  centerLatitude?: number,
+  centerLongitude?: number,
 ): Observation | null {
   const properties = feature.properties ?? {}
   const coordinates = feature.geometry?.coordinates ?? []
@@ -93,7 +114,10 @@ export function mapFeatureToObservation(
     'Okänt datum'
 
   const year = getYearFromValue(properties.Aika) ?? getYearFromValue(properties.Keruu_aloitus_pvm)
-  const distanceKm = calculateDistanceKm(centerLatitude, centerLongitude, latitude, longitude)
+  const distance =
+    centerLatitude !== undefined && centerLongitude !== undefined
+      ? Math.round(calculateDistanceKm(centerLatitude, centerLongitude, latitude, longitude) * 1000)
+      : null
 
   return {
     id: normalizeText(feature.id) ?? `${latitude}-${longitude}-${dateValue}`,
@@ -104,7 +128,7 @@ export function mapFeatureToObservation(
     year,
     latitude,
     longitude,
-    distance: Math.round(distanceKm * 1000),
+    distance,
   }
 }
 

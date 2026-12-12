@@ -151,6 +151,12 @@
   font-size: 0.94rem;
 }
 
+.area-mode-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin: 0;
+}
+
 .loading-status {
   position: absolute;
   width: 1px;
