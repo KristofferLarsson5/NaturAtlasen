@@ -1,3 +1,5 @@
+import speciesPhotoAdditions from './speciesPhotoAdditions.json'
+
 export type SpeciesPhoto = {
   path: string
   author: string
@@ -7,6 +9,7 @@ export type SpeciesPhoto = {
 }
 
 export const SPECIES_PHOTOS: Partial<Record<string, SpeciesPhoto>> = {
+  ...speciesPhotoAdditions,
   'Branta leucopsis': {
     path: 'images/species/branta-leucopsis.jpg',
     author: 'Andrey from Finland',

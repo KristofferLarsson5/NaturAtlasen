@@ -42,7 +42,7 @@ The project uses publicly available observations from FinBIF, retrieved from the
 
 The `ahvenanmaa_points` collection provides the Åland observation data used in the application's visualizations and statistics.
 
-Species photographs are stored in `public/images/species`. Each image's author, source, and license are recorded in `src/data/speciesPhotos.ts` and linked from the species list.
+Species photographs are stored in `public/images/species`. Each image's author, source, and license are recorded in `src/data/speciesPhotos.ts` and `src/data/speciesPhotoAdditions.json`, then linked from the species list.
 
 ## 6. Installation
 

@@ -1,0 +1,422 @@
+{
+  "Grus grus": {
+    "path": "images/species/grus-grus.jpg",
+    "author": "Zeynel Cebeci",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grus_grus_-_Common_Crane_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Alauda arvensis": {
+    "path": "images/species/alauda-arvensis.jpg",
+    "author": "Zeynel Cebeci",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alauda_arvensis_-_Skylark_-_Tarlaku%C5%9Fu_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Larus fuscus": {
+    "path": "images/species/larus-fuscus.jpg",
+    "author": "Arild Vågen",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larus_fuscus_Finnboda_2012.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Streptopelia decaocto": {
+    "path": "images/species/streptopelia-decaocto.jpg",
+    "author": "Dr. Raju Kasambe",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Collared_Dove_Streptopelia_decaocto_by_Dr._Raju_Kasambe_DSCN2357_(3).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Dryocopus martius": {
+    "path": "images/species/dryocopus-martius.jpg",
+    "author": "xulescu_g",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dryocopus_martius,_Perersberg,_Brasov,_Romania_0_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "Anser fabalis": {
+    "path": "images/species/anser-fabalis.jpg",
+    "author": "Dr. Raju Kasambe",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bean_Goose_Anser_fabalis_by_Dr_Raju_Kasambe_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Plectrophenax nivalis": {
+    "path": "images/species/plectrophenax-nivalis.jpg",
+    "author": "Amasuela - Luis Lafuente Agudín",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plectrophenax_nivalis_P3130099.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Haliaeetus albicilla": {
+    "path": "images/species/haliaeetus-albicilla.jpg",
+    "author": "Andreas Weith",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fighting_white-tailed_eagles_(Haliaeetus_albicilla)_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Alca torda": {
+    "path": "images/species/alca-torda.jpg",
+    "author": "Charles J. Sharp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Razorbill_(Alca_torda)_Skomer.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Jynx torquilla": {
+    "path": "images/species/jynx-torquilla.jpg",
+    "author": "Arnstein Rønning",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jynx_torquilla_no.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "Cepphus grylle": {
+    "path": "images/species/cepphus-grylle.jpg",
+    "author": "NasserHalaweh",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcidae_Cepphus_grylle_1.1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Mergus serrator": {
+    "path": "images/species/mergus-serrator.jpg",
+    "author": "Chuck Homler d/b/a Focus On Wildlife",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red-breasted_Merganser_female_(Mergus_serrator),_Barnegat_Inlet,_New_Jersey,_USA_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Podiceps auritus": {
+    "path": "images/species/podiceps-auritus.jpg",
+    "author": "Mykola Swarnyk",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Podiceps_auritus_Toronto1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Clangula hyemalis": {
+    "path": "images/species/clangula-hyemalis.jpg",
+    "author": "Olga Filatova",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clangula_hyemalis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Mareca penelope": {
+    "path": "images/species/mareca-penelope.jpg",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mareca_penelope_eclipse_s2.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Anchoscelis nitida": {
+    "path": "images/species/anchoscelis-nitida.jpg",
+    "author": "peteralfrey (CC0)",
+    "sourceUrl": "https://www.inaturalist.org/observations/411558533",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Charanyca trigrammica": {
+    "path": "images/species/charanyca-trigrammica.jpg",
+    "author": "Dumi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charanyca_trigrammica01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Rhodostrophia vibicaria": {
+    "path": "images/species/rhodostrophia-vibicaria.jpg",
+    "author": "Alexkom000",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026-06-11_Rhodostrophia_vibicaria_in_Rakovac,_Serbia.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Philereme vetulata": {
+    "path": "images/species/philereme-vetulata.jpg",
+    "author": "Ben Sale from UK",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(1791)_Brown_Scallop_(Philereme_vetulata)_-_Flickr_-_Bennyboymothman.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Dasypolia templi": {
+    "path": "images/species/dasypolia-templi.jpg",
+    "author": "Dumi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dasypolia_templi.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Conistra rubiginosa": {
+    "path": "images/species/conistra-rubiginosa.jpg",
+    "author": "Donald Hobern from Canberra, Australia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conistra_rubiginosa.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Chersotis cuprea": {
+    "path": "images/species/chersotis-cuprea.jpg",
+    "author": "Dumi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chersotis_cuprea.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Eupithecia irriguata": {
+    "path": "images/species/eupithecia-irriguata.jpg",
+    "author": "The Norwegian Biodiversity Information Centre (NBIC) (Even Mjaaland)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eupithecia_irriguata_(H%C3%BCbner,_1813)_2247964068.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Philereme transversata": {
+    "path": "images/species/philereme-transversata.jpg",
+    "author": "Ben Sale from UK",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(1792)_Dark_Umber_(Philereme_transversata)_(19245873733).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Thalpophila matura": {
+    "path": "images/species/thalpophila-matura.jpg",
+    "author": "Ben Sale",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(2303)_Straw_Underwing_(Thalpophila_matura)_(9418510796).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Luperina testacea": {
+    "path": "images/species/luperina-testacea.jpg",
+    "author": "Ben Sale from UK",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(2353)_Flounced_Rustic_(Luperina_testacea)_(14741129394).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Conistra erythrocephala": {
+    "path": "images/species/conistra-erythrocephala.jpg",
+    "author": "Dieder Plu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conistra_erythrocephala01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Cleorodes lichenaria": {
+    "path": "images/species/cleorodes-lichenaria.jpg",
+    "author": "Fvlamoen",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cleorodes_lichenaria_FvL.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Phytometra viridaria": {
+    "path": "images/species/phytometra-viridaria.jpg",
+    "author": "User:Tigerente",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phytometra_viridaria.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Caradrina montana": {
+    "path": "images/species/caradrina-montana.jpg",
+    "author": "Hillbros",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caradrina_montana.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Buteo lagopus": {
+    "path": "images/species/buteo-lagopus.jpg",
+    "author": "Walter Siegmund (talk)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buteo_lagopus_29283.JPG",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "Acrocephalus schoenobaenus": {
+    "path": "images/species/acrocephalus-schoenobaenus.jpg",
+    "author": "GabrielBuissart",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acrocephalus_schoenobaenus.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Numenius arquata": {
+    "path": "images/species/numenius-arquata.jpg",
+    "author": "Ken Billington",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curlew_(Numenius_arquata)_(12).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Aspilapteryx tringipennella": {
+    "path": "images/species/aspilapteryx-tringipennella.jpg",
+    "author": "Dhobern",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aspilapteryx_tringipennella.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Idaea humiliata": {
+    "path": "images/species/idaea-humiliata.jpg",
+    "author": "Donald Hobern from Copenhagen, Denmark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Idaea_humiliata_(14260728438).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Euhyponomeuta stannella": {
+    "path": "images/species/euhyponomeuta-stannella.jpeg",
+    "author": "Tero Linjama",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Euhyponomeuta_stannella_-_Tero_Linjama_-_536598330.jpeg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "Tringa totanus": {
+    "path": "images/species/tringa-totanus.jpg",
+    "author": "Charles J. Sharp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_redshank_(Tringa_totanus)_Bahrain.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Spatula clypeata": {
+    "path": "images/species/spatula-clypeata.jpg",
+    "author": "aissadjamelfilali",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Female_northern_sheveler_(Spatula_clypeata)_in_Algeria.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Pluvialis apricaria": {
+    "path": "images/species/pluvialis-apricaria.jpg",
+    "author": "W. Bulach",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:.00_3155_Goldregenpfeifer_(Pluvialis_apricaria).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Circus cyaneus": {
+    "path": "images/species/circus-cyaneus.jpg",
+    "author": "Александр Чегодаев",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circus_cyaneus_265961899.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "Gallinago gallinago": {
+    "path": "images/species/gallinago-gallinago.jpg",
+    "author": "Marek Szczepanek",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gallinago_gallinago_1_(Marek_Szczepanek).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Platycleis albopunctata": {
+    "path": "images/species/platycleis-albopunctata.jpg",
+    "author": "G.-U. Tolkiehn",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Platycleis_albopunctata_m_11314.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "Lasiocampa trifolii": {
+    "path": "images/species/lasiocampa-trifolii.jpg",
+    "author": "Skander zarrad",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bombyx_du_trefle.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Caprimulgus europaeus": {
+    "path": "images/species/caprimulgus-europaeus.jpg",
+    "author": "Andrew Bazdyrev",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caprimulgus_europaeus_161683178.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Homoeosoma sinuella": {
+    "path": "images/species/homoeosoma-sinuella.jpg",
+    "author": "Ben Sale from UK",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(1481)_Homoeosoma_sinuella_(4685936023).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Mecyna flavalis": {
+    "path": "images/species/mecyna-flavalis.jpg",
+    "author": "Ilia Ustyantsev from Russia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mecyna_flavalis_(39032527500).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "Oegoconia deauratella": {
+    "path": "images/species/oegoconia-deauratella.jpg",
+    "author": "Donald Hobern",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oegoconia_deauratella.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Elachista distigmatella": {
+    "path": "images/species/elachista-distigmatella.jpg",
+    "author": "Marko Mutanen, University of Oulu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elachista_distigmatella.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "Scoparia pyralella": {
+    "path": "images/species/scoparia-pyralella.jpg",
+    "author": "Hectonichus",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crambidae_-_Scoparia_pyralella.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Tadorna tadorna": {
+    "path": "images/species/tadorna-tadorna.jpg",
+    "author": "Charles J. Sharp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_shellduck_(Tadorna_tadorna)_female.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Calidris pugnax": {
+    "path": "images/species/calidris-pugnax.jpg",
+    "author": "Donald Hobern from Copenhagen, Denmark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calidris_pugnax_(33795197554).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Ardea alba": {
+    "path": "images/species/ardea-alba.jpg",
+    "author": "Calibas",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ardea_alba4.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Panurus biarmicus": {
+    "path": "images/species/panurus-biarmicus.jpg",
+    "author": "Kaeptn chemnitz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bartmeise(Cropped)_by_Wolfram_Riech.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "Mareca strepera": {
+    "path": "images/species/mareca-strepera.jpg",
+    "author": "Glen Smart, U.S. Fish and Wildlife Service",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anas_strepera.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "Catocala promissa": {
+    "path": "images/species/catocala-promissa.jpg",
+    "author": "Dumi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catocala_promissa.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Eupithecia dodoneata": {
+    "path": "images/species/eupithecia-dodoneata.jpg",
+    "author": "Ben Sale from UK",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(1853)_Oak-tree_Pug_(Eupithecia_dodoneata)_(17338869162).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Gagitodes sagittata": {
+    "path": "images/species/gagitodes-sagittata.jpg",
+    "author": "Ben Sale from Stevenage, UK",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marsh_Carpet_(52214778590).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Amphipoea crinanensis": {
+    "path": "images/species/amphipoea-crinanensis.jpg",
+    "author": "AfroBrazilian",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amphipoea_crinanensis_01.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Mergellus albellus": {
+    "path": "images/species/mergellus-albellus.jpg",
+    "author": "Thermos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MergellusAlbellusTakeOffv2.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Aythya marila": {
+    "path": "images/species/aythya-marila.jpg",
+    "author": "MPF",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014-04-14_Aythya_marila,_female,_Killingworth_Lake,_Northumberland_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}
