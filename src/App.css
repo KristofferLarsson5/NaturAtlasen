@@ -431,6 +431,55 @@
   text-underline-offset: 3px;
 }
 
+.observation-popup {
+  min-width: 220px;
+  max-width: 320px;
+}
+
+.observation-popup strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.observation-popup ul {
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.observation-popup li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid rgba(49, 77, 55, 0.12);
+  padding: 8px 0;
+}
+
+.observation-popup li strong {
+  margin: 0;
+}
+
+.observation-popup li span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.observation-popup li a {
+  color: var(--forest-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.observation-popup__remaining {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .taxa-list {
   list-style: none;
   padding: 0;

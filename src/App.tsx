@@ -10,6 +10,7 @@ import { AREAS, RADIUS_AREAS, TULLARNS_ANGAR, type AreaConfig } from './data/loc
 import { getFinbifSourceUrl, mapFeatureToObservation } from './services/finbif'
 import { fetchStaticObservations } from './services/staticObservations'
 import type { Observation } from './types/observation'
+import { groupObservationsByCoordinate } from './utils/coordinateGroups'
 import { filterObservationsByRadius } from './utils/distance'
 import { calculateObservationStats } from './utils/statistics'
 import './App.css'
@@ -209,23 +210,70 @@ function App() {
       }
 
       const bounds = L.latLngBounds([])
-      filteredObservations.forEach((observation) => {
-        const marker = L.circleMarker([observation.latitude, observation.longitude], {
-          radius: 4,
+      groupObservationsByCoordinate(filteredObservations).forEach((group) => {
+        const marker = L.circleMarker([group.latitude, group.longitude], {
+          radius: Math.min(12, 4 + Math.log2(group.observations.length + 1)),
           color: '#ffffff',
           weight: 1,
           fillColor: '#4b8055',
           fillOpacity: 0.78,
         })
         const popup = document.createElement('div')
-        const name = document.createElement('strong')
-        name.textContent = observation.swedishName ?? observation.scientificName
-        const date = document.createElement('div')
-        date.textContent = observation.date
-        popup.append(name, date)
+        popup.className = 'observation-popup'
+
+        const heading = document.createElement('strong')
+        heading.textContent = `${group.observations.length.toLocaleString('sv-SE')} observation${group.observations.length === 1 ? '' : 'er'} på denna plats`
+
+        const taxa = new Map<string, { label: string; scientificName: string; count: number; id: string }>()
+        group.observations.forEach((observation) => {
+          const key = observation.scientificName
+          const existing = taxa.get(key)
+          if (existing) {
+            existing.count += 1
+          } else {
+            taxa.set(key, {
+              label: observation.swedishName ?? observation.scientificName,
+              scientificName: observation.scientificName,
+              count: 1,
+              id: observation.id,
+            })
+          }
+        })
+
+        const list = document.createElement('ul')
+        const sortedTaxa = [...taxa.values()]
+          .sort((left, right) => right.count - left.count)
+          .slice(0, 12)
+
+        sortedTaxa.forEach((taxon) => {
+            const item = document.createElement('li')
+            const label = document.createElement('strong')
+            label.textContent = taxon.label
+            const details = document.createElement('span')
+            details.textContent = `${taxon.scientificName} · ${taxon.count} observation${taxon.count === 1 ? '' : 'er'}`
+
+            item.append(label, details)
+            if (/^https?:\/\//i.test(taxon.id)) {
+              const link = document.createElement('a')
+              link.href = taxon.id
+              link.target = '_blank'
+              link.rel = 'noreferrer'
+              link.textContent = 'Visa FinBIF-post'
+              item.append(link)
+            }
+            list.append(item)
+          })
+
+        popup.append(heading, list)
+        if (taxa.size > 12) {
+          const remaining = document.createElement('div')
+          remaining.className = 'observation-popup__remaining'
+          remaining.textContent = `Och ${taxa.size - 12} ytterligare arter`
+          popup.append(remaining)
+        }
         marker.bindPopup(popup)
         observationLayer.addLayer(marker)
-        bounds.extend([observation.latitude, observation.longitude])
+        bounds.extend([group.latitude, group.longitude])
       })
 
       if (bounds.isValid()) {
